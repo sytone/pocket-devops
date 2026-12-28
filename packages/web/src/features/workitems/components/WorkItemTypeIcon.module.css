@@ -1,0 +1,10 @@
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--type-size);
+  height: var(--type-size);
+  border-radius: calc(var(--type-size) * 0.28);
+  background: var(--type-color);
+  color: var(--type-on);
+}

@@ -1,0 +1,26 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-tabbar) - 1);
+  padding: var(--s-2) calc(var(--s-4) + var(--safe-right)) calc(var(--s-2) + var(--safe-bottom))
+    calc(var(--s-4) + var(--safe-left));
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}

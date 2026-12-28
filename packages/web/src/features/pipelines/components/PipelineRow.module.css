@@ -1,0 +1,11 @@
+.latest {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.when {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}

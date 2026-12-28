@@ -1,0 +1,7 @@
+.excerpt {
+  margin-top: calc(var(--s-1) * -1);
+  padding: 0 var(--s-4) var(--s-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}

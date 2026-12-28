@@ -1,0 +1,13 @@
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 11rem;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.sha {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}

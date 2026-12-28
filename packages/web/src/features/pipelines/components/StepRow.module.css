@@ -1,0 +1,102 @@
+.row {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--tap);
+  list-style: none;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--s-3);
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-4);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+}
+
+.link {
+  cursor: pointer;
+}
+
+.link:active {
+  background: var(--surface-2);
+}
+
+/* Steps sit under their job: indented past the job's status icon. */
+.task {
+  padding-left: calc(var(--s-4) + 30px);
+  font-size: var(--fs-sm);
+}
+
+.muted {
+  opacity: 0.55;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.badges {
+  display: inline-flex;
+  flex: none;
+  gap: var(--s-1);
+}
+
+.time {
+  flex: none;
+  min-width: 2.5rem;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.job {
+  font-weight: var(--fw-semibold);
+}
+
+.jobTitle {
+  display: block;
+}
+
+.sub {
+  display: block;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.toggle:active {
+  background: var(--surface-2);
+}
+
+.toggle svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.tasks {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-2);
+}

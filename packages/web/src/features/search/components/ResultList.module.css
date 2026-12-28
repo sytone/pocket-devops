@@ -1,0 +1,18 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.count {
+  padding: 0 var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.notice {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--info-soft);
+  font-size: var(--fs-sm);
+}

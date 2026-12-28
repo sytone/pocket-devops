@@ -1,0 +1,23 @@
+.disabled {
+  opacity: 0.62;
+}
+
+.facts {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.facts > * + *::before {
+  content: '·';
+  margin: 0 var(--s-2);
+  color: var(--text-faint);
+}
+
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}

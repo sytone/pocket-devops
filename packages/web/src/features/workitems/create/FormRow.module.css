@@ -1,0 +1,25 @@
+.lead {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.value,
+.placeholder {
+  display: block;
+  max-width: 52vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-size: var(--fs-sm);
+}
+
+.value {
+  color: var(--text);
+}
+
+.placeholder {
+  color: var(--text-faint);
+}

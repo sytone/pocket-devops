@@ -1,0 +1,29 @@
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-4);
+  background: transparent;
+  color: var(--accent-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.more:active {
+  background: var(--surface-2);
+}
+
+.left {
+  color: var(--text-faint);
+  font-weight: var(--fw-regular);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}

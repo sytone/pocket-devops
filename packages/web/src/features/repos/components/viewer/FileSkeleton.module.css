@@ -1,0 +1,18 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.facts {
+  padding: 0 var(--s-4);
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-block: 1px solid var(--border);
+  background: var(--code-bg);
+}

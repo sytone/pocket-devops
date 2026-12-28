@@ -1,0 +1,38 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--s-6) + var(--safe-top)) var(--s-5) calc(var(--s-6) + var(--safe-bottom));
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.title {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  color: var(--text-muted);
+}
+
+.footnote {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}

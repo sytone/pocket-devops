@@ -1,0 +1,19 @@
+/* Text colour per tone. Pair with an icon or label: colour never carries meaning alone. */
+.success {
+  color: var(--success);
+}
+.danger {
+  color: var(--danger);
+}
+.warning {
+  color: var(--warning);
+}
+.info {
+  color: var(--info);
+}
+.running {
+  color: var(--running);
+}
+.neutral {
+  color: var(--text-faint);
+}

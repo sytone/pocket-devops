@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+.data/
+.env
+.env.*
+!.env.example
+*.log
+.vite/
+.DS_Store
+Thumbs.db
+test-results/
+playwright-report/
+
+# Personal settings, local state and tooling output
+.npmrc
+.github/copilot-activity/
+.copilot/
+.vscode/
+.idea/
+logs/
+*.bak
+*.backup
+*.orig
+*.tmp
+.eslintcache
+*.tsbuildinfo

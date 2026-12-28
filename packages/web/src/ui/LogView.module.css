@@ -1,0 +1,103 @@
+.root {
+  background: var(--code-bg);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px var(--border);
+  /* `clip` (not `hidden`) so the toolbar can stay sticky against the page scroll. */
+  overflow: clip;
+}
+
+.toolbar {
+  position: sticky;
+  top: calc(var(--safe-top) + var(--topbar-h));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 var(--s-1) 0 var(--s-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.count {
+  flex: 1;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.scroller {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lines {
+  min-width: max-content;
+  padding: var(--s-2) 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.wrap .lines {
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  gap: var(--s-3);
+  padding: 0 var(--s-3) 0 0;
+}
+
+.num {
+  flex: none;
+  min-width: 5ch;
+  padding-left: var(--s-2);
+  text-align: right;
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.time {
+  flex: none;
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.text {
+  white-space: pre;
+}
+
+.wrap .text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+  box-shadow: inset 3px 0 0 var(--warning);
+}
+
+.section,
+.group {
+  color: var(--accent-text);
+  font-weight: var(--fw-bold);
+  padding-top: var(--s-2);
+}
+
+.command {
+  color: var(--syn-string);
+}
+
+.debug {
+  color: var(--text-faint);
+}

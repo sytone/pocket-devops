@@ -1,0 +1,12 @@
+.card {
+  padding: var(--s-4);
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-muted);
+}

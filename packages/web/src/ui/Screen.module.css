@@ -1,0 +1,49 @@
+.screen {
+  min-height: 100dvh;
+}
+
+.toolbar {
+  position: sticky;
+  top: calc(var(--safe-top) + var(--topbar-h));
+  z-index: calc(var(--z-topbar) - 1);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbarInner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.content,
+.contentBleed {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-top: var(--s-3);
+  padding-bottom: calc(var(--bottom-inset, var(--safe-bottom)) + var(--s-8));
+  padding-left: calc(var(--s-4) + var(--safe-left));
+  padding-right: calc(var(--s-4) + var(--safe-right));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.contentBleed {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.floating {
+  position: fixed;
+  right: calc(var(--s-4) + var(--safe-right));
+  bottom: calc(var(--bottom-inset, var(--safe-bottom)) + var(--s-4));
+  z-index: calc(var(--z-tabbar) - 1);
+}

@@ -1,0 +1,8 @@
+.muted {
+  color: var(--text-muted);
+}
+
+.sha {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}

@@ -1,0 +1,70 @@
+.strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-3);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'count icon'
+    'label label';
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  min-height: 88px;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background var(--dur-fast);
+}
+
+.tile:active {
+  transform: scale(0.98);
+  background: var(--surface-2);
+}
+
+.icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.count {
+  grid-area: count;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  grid-area: label;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.accent .icon {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.danger .icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.danger .count {
+  color: var(--danger);
+}

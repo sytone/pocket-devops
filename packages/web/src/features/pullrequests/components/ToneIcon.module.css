@@ -1,0 +1,14 @@
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.pulse {
+  animation: pulse 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,7 @@
+.browse {
+  display: flex;
+}
+
+.browse > * {
+  flex: 1;
+}

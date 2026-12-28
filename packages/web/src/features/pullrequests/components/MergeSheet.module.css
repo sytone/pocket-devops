@@ -1,0 +1,38 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.intro {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: var(--lh-body);
+}
+
+.intro code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.blocked {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--warning-soft);
+  color: var(--text);
+}
+
+.blocked svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warning);
+}
+
+.blocked p {
+  margin: 0;
+  font-size: var(--fs-sm);
+}

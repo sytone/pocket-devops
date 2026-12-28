@@ -1,0 +1,45 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  /* Prepending lines must not make the browser shift the page: useScrollAnchor does it precisely. */
+  overflow-anchor: none;
+}
+
+.pad {
+  padding: 0 var(--s-4);
+}
+
+/* Edge to edge on a phone: every pixel of width helps a log line. */
+.loader .logView {
+  border-radius: 0;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--running-soft);
+  color: var(--running);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.4s;
+  }
+}

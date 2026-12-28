@@ -1,0 +1,19 @@
+.fab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 52px;
+  padding: 0 var(--s-5) 0 var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--accent-strong);
+  color: var(--text-on-accent);
+  font-weight: var(--fw-semibold);
+  box-shadow:
+    0 14px 28px -10px var(--accent),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}

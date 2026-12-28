@@ -1,0 +1,4 @@
+.notice {
+  margin: 0 0 var(--s-4);
+  line-height: var(--lh-body);
+}

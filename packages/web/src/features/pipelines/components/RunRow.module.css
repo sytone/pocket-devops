@@ -1,0 +1,141 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 84px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast);
+}
+
+.row:active {
+  background: var(--surface-2);
+}
+
+/* A coloured edge makes a long list scannable; the badge text and icon carry the meaning too. */
+.accent {
+  flex: none;
+  width: 4px;
+  background: var(--neutral);
+}
+
+.row[data-tone='success'] .accent {
+  background: var(--success);
+}
+.row[data-tone='danger'] .accent {
+  background: var(--danger);
+}
+.row[data-tone='warning'] .accent {
+  background: var(--warning);
+}
+.row[data-tone='running'] .accent {
+  background: var(--running);
+}
+.row[data-tone='info'] .accent {
+  background: var(--info);
+}
+
+.row[data-live] .accent {
+  animation: glow 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row[data-live] .accent {
+    animation: none;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3);
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.when {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.build {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.branch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.branch svg {
+  flex: none;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px var(--s-3);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  min-width: 0;
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sha {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}

@@ -1,0 +1,178 @@
+.root {
+  background: var(--code-bg);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s-1) 0 var(--s-4);
+  border-bottom: 1px solid var(--border);
+  min-height: 40px;
+}
+
+.stat {
+  display: flex;
+  gap: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.add {
+  color: var(--success);
+}
+.del {
+  color: var(--danger);
+}
+
+.scroller {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  min-width: max-content;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.wrap .table {
+  min-width: 0;
+}
+
+.hunk {
+  padding: var(--s-1) var(--s-3);
+  background: var(--surface-2);
+  color: var(--text-faint);
+  position: sticky;
+  left: 0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 3.4ch 3.4ch 2ch 1fr;
+  column-gap: 0;
+}
+
+.wrap .line {
+  grid-template-columns: 3.4ch 3.4ch 2ch minmax(0, 1fr);
+}
+
+.line.add {
+  background: var(--diff-add-bg);
+}
+.line.del {
+  background: var(--diff-del-bg);
+}
+
+.num {
+  padding: 0 4px;
+  text-align: right;
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.add .num {
+  background: var(--diff-add-gutter);
+}
+.del .num {
+  background: var(--diff-del-gutter);
+}
+
+.sign {
+  text-align: center;
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.add .sign {
+  color: var(--success);
+}
+.del .sign {
+  color: var(--danger);
+}
+
+.code {
+  white-space: pre;
+  padding-right: var(--s-3);
+}
+
+.wrap .code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tappable {
+  cursor: pointer;
+}
+
+/* Extras (comment threads) stay pinned to the visible edge while the code scrolls sideways. */
+.after {
+  position: sticky;
+  left: 0;
+  width: min(calc(100vw - 2 * var(--s-4) - 2px), calc(var(--content-max) - 2 * var(--s-4)));
+  padding: var(--s-2) var(--s-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  background: var(--bg);
+  border-block: 1px solid var(--border);
+}
+
+.tappable:active {
+  filter: brightness(1.25);
+}
+
+.more {
+  width: 100%;
+  min-height: var(--tap);
+  border-top: 1px solid var(--border);
+  color: var(--accent-text);
+  font-weight: var(--fw-semibold);
+}
+
+/* Syntax colours, shared with CodeBlock. */
+.code :global(.hljs-keyword),
+.code :global(.hljs-selector-tag),
+.code :global(.hljs-literal),
+.code :global(.hljs-built_in) {
+  color: var(--syn-keyword);
+}
+.code :global(.hljs-string),
+.code :global(.hljs-regexp),
+.code :global(.hljs-template-variable) {
+  color: var(--syn-string);
+}
+.code :global(.hljs-number),
+.code :global(.hljs-symbol) {
+  color: var(--syn-number);
+}
+.code :global(.hljs-comment),
+.code :global(.hljs-quote) {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.code :global(.hljs-title),
+.code :global(.hljs-section),
+.code :global(.hljs-function) {
+  color: var(--syn-title);
+}
+.code :global(.hljs-type),
+.code :global(.hljs-attr),
+.code :global(.hljs-attribute),
+.code :global(.hljs-params) {
+  color: var(--syn-type);
+}
+.code :global(.hljs-meta),
+.code :global(.hljs-name),
+.code :global(.hljs-tag),
+.code :global(.hljs-variable) {
+  color: var(--syn-meta);
+}

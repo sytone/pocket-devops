@@ -1,0 +1,36 @@
+/*
+ * Screen pads its content on the sides and at the bottom (tab bar or safe area). The layout cancels that
+ * padding with negative margins on this wrapper, so the bar spans the full width and rests on the bottom
+ * edge. The margins are on the wrapper, never on the sticky bar, so sticking is measured correctly.
+ */
+.layout {
+  --chrome: calc(var(--safe-top) + var(--topbar-h) + var(--s-3));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: calc(100dvh - var(--chrome));
+  margin-left: calc(-1 * (var(--s-4) + var(--safe-left)));
+  margin-right: calc(-1 * (var(--s-4) + var(--safe-right)));
+  margin-bottom: calc(-1 * (var(--bottom-inset, var(--safe-bottom)) + var(--s-8)));
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding-left: calc(var(--s-4) + var(--safe-left));
+  padding-right: calc(var(--s-4) + var(--safe-right));
+}
+
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--s-3) calc(var(--s-4) + var(--safe-right)) calc(var(--s-3) + var(--safe-bottom))
+    calc(var(--s-4) + var(--safe-left));
+  border-top: 1px solid var(--border);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}

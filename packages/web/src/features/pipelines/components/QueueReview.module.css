@@ -1,0 +1,16 @@
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.summary {
+  padding: var(--s-2) 0;
+}

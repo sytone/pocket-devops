@@ -1,0 +1,39 @@
+.comment {
+  display: flex;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-1);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.author {
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.body {
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.deleted {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--text-faint);
+}

@@ -1,0 +1,95 @@
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  padding: var(--s-3) var(--s-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.icon {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.titles {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.name {
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.path {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.branch {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 0 var(--s-4) var(--s-2);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.snippets {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.snippet {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.snippet + .snippet {
+  border-top: 1px solid var(--border);
+}
+
+.line {
+  flex: none;
+  min-width: 3ch;
+  padding-top: 2px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-align: right;
+}
+
+.code {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  padding: var(--s-2) var(--s-4);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}

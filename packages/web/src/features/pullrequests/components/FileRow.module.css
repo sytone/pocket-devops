@@ -1,0 +1,100 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.row:active {
+  background: var(--surface-2);
+}
+
+.selected {
+  background: var(--accent-soft);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.threads {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.threadsActive {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.folder {
+  background: var(--surface);
+}
+
+.disclosure {
+  flex: none;
+  color: var(--text-faint);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.open {
+  transform: rotate(90deg);
+}
+
+.folderIcon {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.folder .name {
+  flex: 1;
+  min-width: 0;
+}
+
+.count {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}

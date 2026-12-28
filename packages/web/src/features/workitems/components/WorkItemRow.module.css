@@ -1,0 +1,10 @@
+.id {
+  color: var(--text-faint);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.indented {
+  padding-left: calc(var(--depth) * var(--s-4));
+  box-shadow: inset calc(var(--depth) * var(--s-4)) 0 0 var(--surface-2);
+}

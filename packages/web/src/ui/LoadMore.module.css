@@ -1,0 +1,13 @@
+.root {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+}
+
+.failed {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}

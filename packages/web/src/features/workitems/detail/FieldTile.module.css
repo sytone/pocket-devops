@@ -1,0 +1,59 @@
+.tile {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 60px;
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+}
+
+.button {
+  padding-right: calc(var(--s-4) + 18px);
+  transition: background var(--dur-fast);
+}
+
+.button:active {
+  background: var(--surface-2);
+}
+
+.label {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.pencil {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  color: var(--text-faint);
+}

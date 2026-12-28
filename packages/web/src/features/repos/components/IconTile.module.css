@@ -1,0 +1,36 @@
+.tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--r-md);
+}
+
+.success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.running {
+  background: var(--running-soft);
+  color: var(--running);
+}
+
+.neutral {
+  background: var(--neutral-soft);
+  color: var(--neutral);
+}

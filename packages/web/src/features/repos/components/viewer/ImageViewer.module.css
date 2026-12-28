@@ -1,0 +1,58 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  max-height: 75dvh;
+  min-height: 160px;
+  overflow: auto;
+  border-block: 1px solid var(--border);
+  background-color: var(--surface-2);
+  background-image:
+    linear-gradient(
+      45deg,
+      var(--surface-3) 25%,
+      transparent 25%,
+      transparent 75%,
+      var(--surface-3) 75%
+    ),
+    linear-gradient(
+      45deg,
+      var(--surface-3) 25%,
+      transparent 25%,
+      transparent 75%,
+      var(--surface-3) 75%
+    );
+  background-position:
+    0 0,
+    8px 8px;
+  background-size: 16px 16px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.stage[data-actual] {
+  place-items: start;
+}
+
+.stage[data-actual] .image {
+  max-width: none;
+  cursor: zoom-out;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--s-4);
+}

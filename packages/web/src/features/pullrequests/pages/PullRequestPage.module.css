@@ -1,0 +1,16 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* Room for the fixed action bar so the last content is never hidden behind it. */
+.withBar {
+  padding-bottom: calc(var(--tap) + var(--s-6) + var(--safe-bottom));
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}

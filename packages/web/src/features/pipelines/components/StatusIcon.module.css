@@ -1,0 +1,48 @@
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.success {
+  color: var(--success);
+}
+.danger {
+  color: var(--danger);
+}
+.warning {
+  color: var(--warning);
+}
+.info {
+  color: var(--info);
+}
+.running {
+  color: var(--running);
+}
+.neutral {
+  color: var(--text-muted);
+}
+
+.muted {
+  color: var(--text-faint);
+}
+
+.pulse {
+  animation: breathe 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

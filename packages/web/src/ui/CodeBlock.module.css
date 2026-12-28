@@ -1,0 +1,113 @@
+.root {
+  background: var(--code-bg);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-1);
+  padding: 0 var(--s-1) 0 var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.lang {
+  flex: 1;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--s-3) 0;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: inherit;
+}
+
+.wrap code {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pre :global(.line) {
+  display: inline-block;
+  min-width: 100%;
+  padding: 0 var(--s-4);
+}
+
+.numbered :global(.line)::before {
+  content: attr(data-n);
+  display: inline-block;
+  min-width: 3.2ch;
+  margin-right: var(--s-4);
+  color: var(--text-faint);
+  text-align: right;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pre :global(.line.hl) {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Syntax colours (highlight.js class names). */
+.pre :global(.hljs-keyword),
+.pre :global(.hljs-selector-tag),
+.pre :global(.hljs-literal),
+.pre :global(.hljs-built_in) {
+  color: var(--syn-keyword);
+}
+.pre :global(.hljs-string),
+.pre :global(.hljs-regexp),
+.pre :global(.hljs-addition),
+.pre :global(.hljs-template-variable) {
+  color: var(--syn-string);
+}
+.pre :global(.hljs-number),
+.pre :global(.hljs-symbol),
+.pre :global(.hljs-bullet) {
+  color: var(--syn-number);
+}
+.pre :global(.hljs-comment),
+.pre :global(.hljs-quote),
+.pre :global(.hljs-doctag) {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.pre :global(.hljs-title),
+.pre :global(.hljs-section),
+.pre :global(.hljs-selector-id),
+.pre :global(.hljs-selector-class),
+.pre :global(.hljs-function) {
+  color: var(--syn-title);
+}
+.pre :global(.hljs-type),
+.pre :global(.hljs-class .hljs-title),
+.pre :global(.hljs-attr),
+.pre :global(.hljs-attribute),
+.pre :global(.hljs-params) {
+  color: var(--syn-type);
+}
+.pre :global(.hljs-meta),
+.pre :global(.hljs-name),
+.pre :global(.hljs-tag),
+.pre :global(.hljs-variable),
+.pre :global(.hljs-deletion) {
+  color: var(--syn-meta);
+}

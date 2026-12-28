@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--s-4) * -1);
+  padding: 2px var(--s-4);
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}

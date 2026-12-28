@@ -1,0 +1,5 @@
+/* Keeps the last row clear of the floating "New" button. */
+.fabSpace {
+  height: var(--s-10);
+  flex: none;
+}

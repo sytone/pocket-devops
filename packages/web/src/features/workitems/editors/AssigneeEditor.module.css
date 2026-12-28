@@ -1,0 +1,33 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+}
+
+.toggle:active {
+  background: var(--surface-2);
+}
+
+.count {
+  font-size: var(--fs-xs);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-3) var(--s-2);
+  color: var(--text-muted);
+  font-size: var(--fs-sm, 0.875rem);
+}
+
+.status > span {
+  flex: 1;
+  min-width: 12rem;
+}
