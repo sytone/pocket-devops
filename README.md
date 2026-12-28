@@ -88,7 +88,8 @@ data directory so it can stay up through app updates; deployment never creates o
 The script exports `git archive`, runs `npm ci`, `npm run check` and `npm run build` in a private
 sibling staging folder, and removes npm workspace junctions. It stops only a verified installed
 server, swaps folders, checks the page, session endpoint and listener ownership, then removes only
-the unchanged retired release. Close shells or tools holding the install open. On failure it restores
+the unchanged retired release. Close shells or tools holding the install open. Each swap or recovery
+rename retries Windows access or sharing locks for about eight seconds. On failure the script restores
 the previous app and restarts it if it was running. Retry a failed first install with the same command;
 its private state is retained.
 

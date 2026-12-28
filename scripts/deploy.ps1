@@ -108,6 +108,8 @@ $retired = $false
 $installed = $false
 $healthy = $false
 $stopping = $false
+$failure = [OperationCanceledException]::new('Deployment interrupted.')
+$newDigest = $null
 try {
   $newDigest = Build-Release
   if ((Get-ReleaseCommit) -cne $commit) { throw 'Source changed during the build.' }
@@ -121,10 +123,10 @@ try {
   $stopping = $true
   Stop-InstalledServer $oldServer
   if (!$SettingsFile) {
-    [IO.Directory]::Move($InstallDir, $previous)
+    Move-ReleaseDirectory $InstallDir $previous 'retire current install' -Legacy:$AdoptExisting
     $retired = $true
   }
-  [IO.Directory]::Move($stage, $InstallDir)
+  Move-ReleaseDirectory $stage $InstallDir 'promote staged release'
   $staged = $false
   $installed = $true
   Get-TreeDigest $InstallDir -CheckOnly
@@ -132,30 +134,40 @@ try {
   if ($SettingsFile) { [IO.File]::Move($pending, $ownerFile) }
   elseif ($AdoptExisting -and ![IO.File]::Exists($ownerFile)) { [IO.File]::WriteAllText($ownerFile, $InstallDir) }
   $healthy = $true
+} catch {
+  $failure = $_.Exception
+  throw
 } finally {
   if (!$healthy -and $stopping) {
     try {
       if ($installed) {
         Stop-InstalledServer (Get-InstalledServer)
-        [IO.Directory]::Move($InstallDir, $stage)
+        Move-ReleaseDirectory $InstallDir $stage 'set aside failed release'
         $staged = $true
       }
-      if ($retired) { [IO.Directory]::Move($previous, $InstallDir) }
+      if ($retired) { Move-ReleaseDirectory $previous $InstallDir 'restore previous install' -Legacy:$AdoptExisting }
       if ($oldServer -and $oldServer.HasExited) { Start-InstalledServer }
     } catch {
-      throw 'Automatic rollback incomplete. Preserve all folders, release locks and follow README recovery.'
+      throw [AggregateException]::new(
+        'Automatic rollback incomplete. Preserve all folders, release locks and follow README recovery.',
+        [Exception[]]@($failure, $_.Exception))
     }
   }
   if ($staged) {
-    if ($installed) {
-      if ((Get-TreeDigest $stage) -cne $newDigest -or [IO.File]::ReadAllText("$stage\.env") -cne $config.Text) {
-        throw 'Failed release changed after the swap. Inspect .staging manually.'
+    try {
+      if ($newDigest) {
+        if ((Get-TreeDigest $stage) -cne $newDigest -or [IO.File]::ReadAllText("$stage\.env") -cne $config.Text) {
+          throw 'Staged release changed. Inspect .staging manually.'
+        }
+      } else {
+        Remove-WorkspaceJunction $stage
+        Get-TreeDigest $stage -CheckOnly
       }
-    } else {
-      Remove-WorkspaceJunction $stage
-      Get-TreeDigest $stage -CheckOnly
+      [IO.Directory]::Delete($stage, $true)
+    } catch {
+      throw [AggregateException]::new('Staging cleanup incomplete. Inspect .staging manually.',
+        [Exception[]]@($failure, $_.Exception))
     }
-    [IO.Directory]::Delete($stage, $true)
   }
 }
 

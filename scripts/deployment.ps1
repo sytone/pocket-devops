@@ -40,6 +40,37 @@ function Assert-LocalPath([string]$Path) {
   }
 }
 
+function Move-ReleaseDirectory([string]$From, [string]$To, [string]$Step, [switch]$Legacy) {
+  $timer = [Diagnostics.Stopwatch]::StartNew()
+  $attempt = 0
+  try {
+    do {
+      Assert-LocalPath $To
+      Assert-LocalPath $From
+      if ((Test-Path -LiteralPath $To) -or ![IO.Directory]::Exists($From)) {
+        throw 'Expected an existing source directory and an absent destination.'
+      }
+      $created = [IO.Directory]::GetCreationTimeUtc($From)
+      if (!$attempt) { $original = $created }
+      if ($created -ne $original) { throw 'Source directory changed during retry.' }
+      Get-TreeDigest $From -CheckOnly -Legacy:$Legacy
+      $attempt++
+      try {
+        [IO.Directory]::Move($From, $To)
+        return
+      } catch {
+        $cause = $_.Exception.GetBaseException()
+        # Windows access denied, sharing violation and lock violation, respectively.
+        if ($cause.HResult -notin 0x80070005, 0x80070020, 0x80070021 -or
+            $attempt -ge 33 -or $timer.ElapsedMilliseconds -ge 8000) { throw }
+        Start-Sleep -Milliseconds 250
+      }
+    } while ($true)
+  } catch {
+    throw [IO.IOException]::new("Move failed ($Step): $($_.Exception.GetBaseException().Message)", $_.Exception)
+  }
+}
+
 function New-PrivateDirectory([string]$Path) {
   $acl = [Security.AccessControl.DirectorySecurity]::new()
   $acl.SetAccessRuleProtection($true, $false)

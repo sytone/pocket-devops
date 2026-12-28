@@ -55,7 +55,28 @@ function Assert-Running([string]$Commit) {
   Get-TreeDigest $InstallDir -CheckOnly
 }
 
+function Test-TransientLock {
+  $from = [IO.Directory]::CreateDirectory("$box\locked").FullName
+  $to = "$box\promoted"
+  $handle = [IO.File]::Open("$from\RELEASE", 'CreateNew', 'Write', 'Read')
+  # Release a real lock only after the first failed rename, not on a timing-sensitive timer.
+  function Start-Sleep([int]$Milliseconds) {
+    if (!$handle.CanWrite) { throw 'Unexpected second retry.' }
+    $handle.Dispose()
+    Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds $Milliseconds
+  }
+  try {
+    Move-ReleaseDirectory $from $to 'promote test release'
+    if ($handle.CanWrite -or ![IO.File]::Exists("$to\RELEASE") -or [IO.Directory]::Exists($from)) {
+      throw 'The temporary lock did not force a successful retry.'
+    }
+    $null = [IO.Directory]::CreateDirectory($from)
+    Assert-Rejected { Move-ReleaseDirectory $from $to 'occupied destination' } 'absent destination'
+  } finally { $handle.Dispose() }
+}
+
 try {
+  Test-TransientLock
   git init --quiet -b main $source
   if ($LASTEXITCODE) { throw 'Fixture init failed.' }
   $null = New-Item -ItemType Directory -Path "$source\scripts", "$source\packages\web\dist", "$source\packages\server\dist"
@@ -130,7 +151,11 @@ require('node:http').createServer((req, res) => {
   Assert-Running $good
   $lock = [IO.File]::Open("$InstallDir\RELEASE", 'Open', 'Read', 'Read')
   try {
-    Assert-Rejected { & $deploy -InstallDir $InstallDir } 'Move'
+    $null = & $deploy -InstallDir $InstallDir
+    throw 'A permanently locked release was replaced.'
+  } catch {
+    if ($_.Exception.Message -notmatch 'Move failed \(retire current install\)' -or
+        $_.Exception.GetBaseException().HResult -notin 0x80070005, 0x80070020, 0x80070021) { throw }
   } finally { $lock.Dispose() }
   Assert-Running $good
   Set-Content -LiteralPath $page -Value 'broken update'
