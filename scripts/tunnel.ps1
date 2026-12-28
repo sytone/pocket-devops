@@ -130,7 +130,8 @@ if ($hosting -and (Read-TunnelUrl)) {
 
   Remove-Item $log, $errLog -ErrorAction SilentlyContinue
   $devtunnel = (Get-Command devtunnel).Source
-  $process = Start-Process -FilePath $devtunnel -ArgumentList @('host', $tunnelId) -WindowStyle Hidden -PassThru `
+  $process = Start-Process -FilePath $devtunnel -ArgumentList @('host', $tunnelId) -WorkingDirectory $dataDir `
+    -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput $log -RedirectStandardError $errLog
   Set-Content -Path $pidFile -Value $process.Id
 

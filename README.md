@@ -61,6 +61,50 @@ Useful commands:
 | `scripts\install-autostart.ps1` | Optional: start at Windows sign-in (`-WithTunnel` adds the tunnel).     |
 | `node scripts\smoke.mjs`        | Read-only health check of a running server.                             |
 
+## Deploy independently of the checkout (Windows)
+
+Use PowerShell 7.4+, Git and the quick-start prerequisites. Run this manually from a **reviewed,
+clean `main`** in a fresh shell without app environment overrides. If `origin` exists, its live
+`main` must be reachable and match `HEAD`. Nothing pulls, pushes, schedules or watches for updates.
+
+For a new instance, create a private settings file from `.env.example` and fill in the organization
+and project. Leave `DATA_DIR` and `WEB_DIR` commented out. Choose an unused absolute path under an
+existing trusted local directory outside the checkout. Use `-WhatIf` to preview any command.
+
+```powershell
+# First install only
+pwsh -NoProfile -File .\scripts\deploy.ps1 -InstallDir C:\Apps\Pocket -SettingsFile C:\Private\pocket.env
+
+# Every update
+pwsh -NoProfile -File .\scripts\deploy.ps1 -InstallDir C:\Apps\Pocket
+```
+
+`C:\Apps\Pocket` holds the app, `RELEASE` (the full commit) and the private `.env`. Only edit `.env`
+there. `C:\Apps\Pocket-data` holds the access code, session key, traffic history, tunnel files, PIDs
+and logs. Keep both private and backed up. Run start, stop, tunnel and connection commands **from the
+installation**. You can move or delete the checkout after deployment. A hosted tunnel runs from the
+data directory so it can stay up through app updates; deployment never creates or changes a tunnel.
+
+The script exports `git archive`, runs `npm ci`, `npm run check` and `npm run build` in a private
+sibling staging folder, and removes npm workspace junctions. It stops only a verified installed
+server, swaps folders, checks the page, session endpoint and listener ownership, then removes only
+the unchanged retired release. Close shells or tools holding the install open. On failure it restores
+the previous app and restarts it if it was running. Retry a failed first install with the same command;
+its private state is retained.
+
+**Adopting an older archive install:** stop the old server and tunnel host first. Back up the private
+`.env` and complete data directory, verify the backup, then move the data to the unused `Pocket-data`
+sibling, preserving private permissions. Set `DATA_DIR=C:\Apps\Pocket-data` in the installed `.env`.
+Do not use a checkout as the target. Run the update command once with `-AdoptExisting`. Verify the
+app and existing private tunnel before manually retiring `Pocket.previous`; unlink any old npm
+junctions without following them. On failure the old app can use the same migrated data and settings.
+
+**Interrupted deployment:** the script refuses existing `.staging` or `.previous` siblings. Do not
+delete them blindly. Stop only the verified app, release locks and inspect `RELEASE`, `.env` and
+the data backup. If the swap did not finish, set aside the failed install, rename the verified
+`.previous` back to the install path and run its `scripts\start.ps1 -Quiet`. Keep the data sibling
+in place. Review leftover folders for unique files and links before removing them.
+
 ## Use it from anywhere (private Dev Tunnel)
 
 [Microsoft Dev Tunnels](https://learn.microsoft.com/azure/developer/dev-tunnels/overview) give the app an
@@ -111,7 +155,7 @@ The PC must be on and signed in for the tunnel to work.
 
 ## Configuration
 
-All settings come from environment variables, or from a git-ignored `.env` file in the repository root
+All settings come from environment variables, or from `.env` in the app root (git-ignored in a checkout)
 (real environment variables win). `.env.example` lists every setting with a description.
 
 | Setting                             | Required | Purpose                                                                                                                                                                                                                       |
@@ -250,6 +294,7 @@ npm install
 npm run dev          # API on :4747 with reload, web on :5173 with hot reload (proxied to the API)
 npm run check        # typecheck + lint + tests
 npm run build        # production build of web and server
+pwsh -NoProfile -File .\scripts\test-deploy.ps1  # Windows deployment and rollback, disposable fixture
 ```
 
 Open `http://localhost:5173` while developing. Architecture, folder layout and conventions are in
@@ -274,6 +319,6 @@ packages/
   shared/   Request and response types plus zod schemas, shared by server and web
   server/   Fastify gateway: auth, Azure DevOps access, one module per area
   web/      React + Vite phone UI
-scripts/    start, stop, tunnel, firewall, autostart and smoke test
+scripts/    deploy, start, stop, tunnel, firewall, autostart and smoke test
 docs/       Architecture and troubleshooting
 ```

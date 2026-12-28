@@ -62,7 +62,7 @@ $dataDir = Get-PocketDataDir
 $log = Join-Path $dataDir 'server.log'
 $errLog = Join-Path $dataDir 'server.err.log'
 
-$process = Start-Process -FilePath 'node' -ArgumentList 'packages\server\dist\index.js' `
+$process = Start-Process -FilePath 'node' -ArgumentList "`"$root\packages\server\dist\index.js`"" `
   -WorkingDirectory $root -WindowStyle Hidden -PassThru `
   -RedirectStandardOutput $log -RedirectStandardError $errLog
 Set-Content -Path (Join-Path $dataDir 'server.pid') -Value $process.Id
