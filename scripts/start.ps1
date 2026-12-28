@@ -57,22 +57,24 @@ if ($Rebuild -or -not $built) {
   if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 }
 
-# The script owns server.pid and the logs; the server owns the rest of the data directory.
+# Start without redirection so Windows does not pass the caller's capture handles to the launcher.
+# The launcher assigns the server's private logs and records its PID before exiting.
 $dataDir = Get-PocketDataDir
 $log = Join-Path $dataDir 'server.log'
 $errLog = Join-Path $dataDir 'server.err.log'
-
-$process = Start-Process -FilePath 'node' -ArgumentList "`"$root\packages\server\dist\index.js`"" `
-  -WorkingDirectory $root -WindowStyle Hidden -PassThru `
-  -RedirectStandardOutput $log -RedirectStandardError $errLog
-Set-Content -Path (Join-Path $dataDir 'server.pid') -Value $process.Id
+$pidFile = Join-Path $dataDir 'server.pid'
+$launcher = Start-Process -FilePath 'node' -ArgumentList "`"$PSScriptRoot\start-server.mjs`"", "`"$pidFile`"" `
+  -WorkingDirectory $root -WindowStyle Hidden -PassThru
+if (!$launcher.WaitForExit(10000)) {
+  if (!$launcher.HasExited) { Stop-Process -Id $launcher.Id }
+  throw 'Server launcher timed out.'
+}
+if ($launcher.ExitCode -ne 0) { throw "Could not launch the server. Check write access to $dataDir." }
+$process = Get-RecordedProcess -PidFile $pidFile -ProcessNames 'node'
 
 $deadline = (Get-Date).AddSeconds(30)
 while ((Get-Date) -lt $deadline -and -not (Test-PocketRunning -Port $port)) {
-  if ($process.HasExited) {
-    $reason = if (Test-Path $errLog) { Get-Content $errLog -Raw } else { '' }
-    throw "The server exited during startup.`n$reason"
-  }
+  if (!$process -or $process.HasExited) { throw "The server exited during startup. See $errLog" }
   Start-Sleep -Milliseconds 400
 }
 if (-not (Test-PocketRunning -Port $port)) { throw "The server did not answer on port $port. See $errLog" }

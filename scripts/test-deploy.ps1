@@ -75,12 +75,52 @@ function Test-TransientLock {
   } finally { $handle.Dispose() }
 }
 
+function Test-CapturedDeployment([switch]$Files) {
+  $shell = (Get-Command pwsh).Source
+  if ($Files) {
+    $out = "$box\deploy.stdout"
+    $err = "$box\deploy.stderr"
+    $arguments = '-NoProfile', '-File', "`"$deploy`"", '-InstallDir', "`"$InstallDir`"", '-SettingsFile', "`"$settings`""
+    $child = Start-Process -FilePath $shell -ArgumentList $arguments -WindowStyle Hidden -PassThru `
+      -RedirectStandardOutput $out -RedirectStandardError $err
+  } else {
+    $info = [Diagnostics.ProcessStartInfo]::new($shell)
+    $info.UseShellExecute = $false
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    foreach ($arg in '-NoProfile', '-File', $deploy, '-InstallDir', $InstallDir) { $info.ArgumentList.Add($arg) }
+    $child = [Diagnostics.Process]::Start($info)
+    $stdout = $child.StandardOutput.ReadToEndAsync()
+    $stderr = $child.StandardError.ReadToEndAsync()
+  }
+  try {
+    if (!$child.WaitForExit(60000)) {
+      Stop-Process -Id $child.Id
+      throw 'Captured deployment timed out.'
+    }
+    if ($child.ExitCode -ne 0) { throw 'Captured deployment failed.' }
+    if (!$Files -and ![Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout, $stderr), 3000)) {
+      throw 'Server kept the deployment output pipe open.'
+    }
+  } finally { $child.Dispose() }
+  if ($Files) {
+    [IO.File]::Delete($out)
+    [IO.File]::Delete($err)
+  }
+  Assert-Running (git -C $source rev-parse HEAD)
+  $null = Invoke-WebRequest -Uri "http://127.0.0.1:$port/log-after-exit" -TimeoutSec 3
+  if ((Get-Content -LiteralPath "$data\server.log" -Raw) -notmatch 'fixture stdout' -or
+      (Get-Content -LiteralPath "$data\server.err.log" -Raw) -notmatch 'fixture stderr') {
+    throw 'Server logs did not survive deployment exit.'
+  }
+}
+
 try {
   Test-TransientLock
   git init --quiet -b main $source
   if ($LASTEXITCODE) { throw 'Fixture init failed.' }
   $null = New-Item -ItemType Directory -Path "$source\scripts", "$source\packages\web\dist", "$source\packages\server\dist"
-  foreach ($file in 'deploy.ps1', 'deployment.ps1', 'start.ps1', 'common.ps1', 'settings.mjs') {
+  foreach ($file in 'deploy.ps1', 'deployment.ps1', 'start.ps1', 'start-server.mjs', 'common.ps1', 'settings.mjs') {
     Copy-Item -LiteralPath "$PSScriptRoot\$file" -Destination "$source\scripts"
   }
   foreach ($name in 'server', 'web', 'shared') {
@@ -101,6 +141,10 @@ for (const file of ['access-code','session-key']) {
   if (!fs.existsSync(path)) fs.writeFileSync(path, 'fixture');
 }
 require('node:http').createServer((req, res) => {
+  if (req.url === '/log-after-exit') {
+    console.log('fixture stdout');
+    console.error('fixture stderr');
+  }
   if (req.url === '/') {
     res.setHeader('content-type','text/html');
     return res.end(fs.readFileSync('packages/web/dist/index.html'));
@@ -134,9 +178,8 @@ require('node:http').createServer((req, res) => {
   Assert-Rejected $first 'health check failed'
   Set-Content -LiteralPath $page -Value '<div id="root"></div>'
   Save-Fixture
-  $null = & $first
+  Test-CapturedDeployment -Files
   $good = git -C $source rev-parse HEAD
-  Assert-Running $good
   $null = New-Item -ItemType Junction -Path "$InstallDir.staging" -Target $source
   Assert-Rejected { & $deploy -InstallDir $InstallDir } 'reparse point'
   [IO.Directory]::Delete("$InstallDir.staging")
@@ -147,8 +190,7 @@ require('node:http').createServer((req, res) => {
   Assert-Rejected { & $deploy -InstallDir $InstallDir } 'Installed files have changed'
   [IO.File]::Delete("$InstallDir\personal.txt")
   Set-Content -LiteralPath "$data\traffic-example" -Value 'preserve'
-  $null = & $deploy -InstallDir $InstallDir
-  Assert-Running $good
+  Test-CapturedDeployment
   $lock = [IO.File]::Open("$InstallDir\RELEASE", 'Open', 'Read', 'Read')
   try {
     $null = & $deploy -InstallDir $InstallDir
