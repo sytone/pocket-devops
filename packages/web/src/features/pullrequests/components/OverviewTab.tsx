@@ -1,9 +1,11 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { TriangleAlert } from 'lucide-react';
 import type { PolicyEvaluation, PullRequestDetail, PullRequestThread } from '@pocket/shared';
+import { useProject } from '@/app/ProjectProvider';
 import { Badge, Markdown, Section } from '@/ui';
 import { assessReadiness, type ReadinessTarget } from '../model/readiness';
 import { CompletionSummary } from './CompletionSummary';
+import { DescriptionAction } from './DescriptionAction';
 import { LinkedWorkItems } from './LinkedWorkItems';
 import { PolicySummary } from './PolicySummary';
 import { ReadinessCard } from './ReadinessCard';
@@ -21,7 +23,7 @@ interface OverviewTabProps {
 /** What the pull request is, who reviews it, and whether it can merge. */
 export function OverviewTab({ pr, policies, threads, currentUserId, onOpenTab }: OverviewTabProps) {
   const readiness = assessReadiness(pr, policies.data, threads.data);
-  const description = pr.description?.trim();
+  const { project } = useProject();
 
   return (
     <div className={styles.stack}>
@@ -34,10 +36,13 @@ export function OverviewTab({ pr, policies, threads, currentUserId, onOpenTab }:
         </p>
       )}
 
-      <Section title="Description">
-        {description ? (
+      <Section
+        title="Description"
+        action={<DescriptionAction key={`${project}:${pr.id}`} pr={pr} />}
+      >
+        {pr.description?.trim() ? (
           <div className={styles.card}>
-            <Markdown source={description} />
+            <Markdown source={pr.description} />
           </div>
         ) : (
           <p className={styles.empty}>No description.</p>

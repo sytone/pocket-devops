@@ -23,6 +23,11 @@ organization is built in, so a team can share the code while every member runs t
 The interface is designed for a phone: bottom tab bar, large touch targets, bottom sheets for pickers,
 pull to refresh, dark and light themes, and every screen has loading, empty and error states.
 
+On an active pull request (including a draft), open **Overview** and tap **Edit** or **Add** beside
+**Description**. Edit the Markdown (up to 4,000 characters), or empty the field to clear it, then tap
+**Save**. Azure DevOps checks your permissions. If the description has changed, copy your draft before
+reopening the editor. The server checks just before saving, but the check and update are not atomic.
+
 ## Quick start
 
 You need Node.js 22 or newer and the Azure CLI signed in (`az login`) with an account that can read your
@@ -306,8 +311,8 @@ Open `http://localhost:5173` while developing. Architecture, folder layout and c
 ## Known limits
 
 - Reading has been verified against a live Azure DevOps project. The write actions (edit and create
-  work items, comments, votes, complete or abandon, run, cancel, retry) are covered by tests but have not
-  been exercised against live data, so try them on something unimportant first.
+  work items, edit PR descriptions, comment, vote, complete or abandon, run, cancel, retry) are covered
+  by tests but have not been exercised against live data, so try them on something unimportant first.
 - Pull request checks are read-only, and completing a pull request uses Azure DevOps' default merge message.
 - Images hosted outside Azure DevOps (status badges in bot comments) appear as links, because the page
   only loads images from this app and Azure DevOps (through the authenticated media proxy).

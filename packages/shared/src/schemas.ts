@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MAX_COMMENT_LENGTH } from './ado';
+import { MAX_COMMENT_LENGTH, MAX_PR_DESCRIPTION_LENGTH } from './ado';
 
 /**
  * Request schemas. They double as the single source of truth for the query strings the web
@@ -162,6 +162,15 @@ export const pullRequestListQuerySchema = z.object({
 });
 export type PullRequestListQuery = z.input<typeof pullRequestListQuerySchema>;
 export type PullRequestListParams = z.output<typeof pullRequestListQuerySchema>;
+
+export const updateDescriptionSchema = z
+  .object({
+    description: z.string().max(MAX_PR_DESCRIPTION_LENGTH),
+    // A longer existing description must still be possible to shorten.
+    expectedDescription: z.string(),
+  })
+  .strict();
+export type UpdateDescriptionInput = z.infer<typeof updateDescriptionSchema>;
 
 export const voteSchema = z
   .object({

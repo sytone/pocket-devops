@@ -17,6 +17,9 @@ export const ADO_ORGANIZATION_NAME = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,48}[A-Za-z0-
 /** Azure DevOps' limit for one pull request comment, applied to the text exactly as it is sent. */
 export const MAX_COMMENT_LENGTH = 150_000;
 
+/** Azure DevOps Git 7.1 pull request update limit, including line endings. */
+export const MAX_PR_DESCRIPTION_LENGTH = 4_000;
+
 /**
  * Bookkeeping fields Azure DevOps stamps on (almost) every revision. They say nothing a reader of a
  * work item's history cares about, so both the server and the web app drop them from change lists.

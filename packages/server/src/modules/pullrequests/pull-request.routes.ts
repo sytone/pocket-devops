@@ -8,6 +8,7 @@ import {
   pullRequestListQuerySchema,
   replySchema,
   threadStatusSchema,
+  updateDescriptionSchema,
   voteSchema,
 } from '@pocket/shared';
 import { parseInput } from '../../core/validation';
@@ -59,6 +60,15 @@ export function registerPullRequestRoutes(
     const { id } = parseInput(idParams, request.params);
     const { path, iteration } = parseInput(diffQuerySchema, request.query);
     return pullRequests.getFileDiff(request.project, id, path, iteration);
+  });
+
+  app.patch('/api/pullrequests/:id/description', (request) => {
+    const { id } = parseInput(idParams, request.params);
+    return pullRequests.updateDescription(
+      request.project,
+      id,
+      parseInput(updateDescriptionSchema, request.body),
+    );
   });
 
   app.post('/api/pullrequests/:id/vote', (request) => {

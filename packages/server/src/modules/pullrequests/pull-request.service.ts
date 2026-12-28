@@ -16,6 +16,7 @@ import type {
   PullRequestThread,
   ReplyInput,
   ThreadStatusInput,
+  UpdateDescriptionInput,
   VoteInput,
 } from '@pocket/shared';
 import { MAX_COMMENT_LENGTH, resolveMentions } from '@pocket/shared';
@@ -269,6 +270,30 @@ export class PullRequestService {
       if (entries.length >= MAX_CHANGES) return { entries, truncated: true };
       skip = page.nextSkip;
     }
+  }
+
+  async updateDescription(
+    project: string,
+    id: number,
+    { description, expectedDescription }: UpdateDescriptionInput,
+  ): Promise<{ description: string }> {
+    // Git 7.1 has no conditional description update. Check the full PR immediately before writing.
+    const raw = await this.gateway.getById(project, id);
+    if (raw.status !== 'active') {
+      throw new AppError(409, 'PR_INACTIVE', 'Only active pull requests can be edited.');
+    }
+    const current = raw.description ?? '';
+    if (current === description) return { description };
+    if (current !== expectedDescription) {
+      throw new AppError(
+        409,
+        'DESCRIPTION_CHANGED',
+        'The description changed while you were editing.',
+        'Copy your draft and reopen the editor to review the latest version.',
+      );
+    }
+    const updated = await this.gateway.patch(project, raw.repository.id, id, { description });
+    return { description: updated.description ?? description };
   }
 
   // --- reviewing --------------------------------------------------------------------------------

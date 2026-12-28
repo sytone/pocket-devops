@@ -19,6 +19,17 @@
   font-size: var(--fs-sm);
 }
 
+.preview {
+  overflow-wrap: anywhere;
+}
+
+.preview summary {
+  line-height: var(--tap);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
 .failure {
   display: flex;
   align-items: flex-start;

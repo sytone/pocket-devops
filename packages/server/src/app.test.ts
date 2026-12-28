@@ -38,6 +38,18 @@ const http: AdoHttp = {
     if (request.url.endsWith('/_apis/projects')) {
       return { value: [{ id: 'p1', name: 'Fabrikam Web', state: 'wellFormed' }] } as T;
     }
+    if (request.url.endsWith('/_apis/git/pullrequests/42')) {
+      return {
+        pullRequestId: 42,
+        repository: { id: 'target' },
+        status: request.url.includes('/Closed/') ? 'completed' : 'active',
+        description: 'Original  \r\n',
+      } as T;
+    }
+    if (request.method === 'PATCH' && request.url.includes('/pullrequests/42/')) {
+      if (request.url.includes('/Restricted/')) throw new AdoApiError(403, 'Permission denied.');
+      return request.body as T;
+    }
     return { value: [] } as T;
   },
   async jsonWithHeaders<T>(request: AdoRequest) {
@@ -304,6 +316,96 @@ describe('API behaviour', () => {
     });
     expect(response.statusCode).toBe(404);
     expect(response.json().error.code).toBe('NOT_FOUND');
+  });
+});
+
+describe('pull request description updates through the service and gateway', () => {
+  const url = '/api/pullrequests/42/description';
+  const expectedDescription = 'Original  \r\n';
+  const headers = async (project = 'Mobile Apps') => ({
+    cookie: await signIn(),
+    [API_HEADERS.csrf]: '1',
+    [API_HEADERS.project]: project,
+  });
+
+  it.each(['', '  **Updated**  \r\n<!-- metadata -->\n', 'x'.repeat(4000)])(
+    'patches just the raw description in the target repository (case %#)',
+    async (description) => {
+      const before = seen.length;
+      const response = await app.inject({
+        method: 'PATCH',
+        url,
+        headers: await headers(),
+        payload: { description, expectedDescription },
+      });
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toEqual({ description });
+      const base = 'https://dev.azure.com/contoso/Mobile%20Apps/_apis/git';
+      expect(seen.slice(before)).toEqual([
+        { url: `${base}/pullrequests/42` },
+        {
+          method: 'PATCH',
+          url: `${base}/repositories/target/pullrequests/42/`,
+          body: { description },
+        },
+      ]);
+    },
+  );
+
+  it('requires a session, CSRF marker, valid id and strict bounded input before any upstream calls', async () => {
+    const before = seen.length;
+    const payload = { description: 'New', expectedDescription };
+    const request = { method: 'PATCH', url, payload } as const;
+    expect((await app.inject(request)).statusCode).toBe(401);
+    expect((await app.inject({ ...request, headers: { cookie: await signIn() } })).statusCode).toBe(
+      403,
+    );
+    const authorized = { ...request, headers: await headers() };
+    expect((await app.inject({ ...authorized, url: url.replace('42', '0') })).statusCode).toBe(400);
+    for (const body of [
+      { description: 'New' },
+      { expectedDescription },
+      { ...payload, description: null },
+      { ...payload, description: 'x'.repeat(4001) },
+      { ...payload, title: 'Changed', status: 'completed' },
+    ]) {
+      expect((await app.inject({ ...authorized, payload: body })).statusCode).toBe(400);
+    }
+    expect(seen.length).toBe(before);
+  });
+
+  it('skips unchanged writes and refuses stale or inactive edits', async () => {
+    const before = seen.length;
+    for (const [project, description, original, status] of [
+      ['Mobile', expectedDescription, expectedDescription, 200],
+      ['Mobile', 'New', 'Original  \n', 409],
+      ['Closed', 'New', expectedDescription, 409],
+    ] as const) {
+      const response = await app.inject({
+        method: 'PATCH',
+        url,
+        headers: await headers(project),
+        payload: { description, expectedDescription: original },
+      });
+      expect(response.statusCode).toBe(status);
+    }
+    expect(seen.slice(before).some((call) => call.method === 'PATCH')).toBe(false);
+  });
+
+  it('surfaces Azure DevOps permissions without attempting another write', async () => {
+    const before = seen.length;
+    const response = await app.inject({
+      method: 'PATCH',
+      url,
+      headers: await headers('Restricted'),
+      payload: { description: 'New', expectedDescription },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error).toMatchObject({
+      code: 'ADO_FORBIDDEN',
+      message: 'Permission denied.',
+    });
+    expect(seen.slice(before).filter((call) => call.method === 'PATCH')).toHaveLength(1);
   });
 });
 

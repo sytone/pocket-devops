@@ -5,6 +5,7 @@ import type {
   PullRequestThread,
   ReviewVote,
   ThreadStatus,
+  UpdateDescriptionInput,
 } from '@pocket/shared';
 import { api, ApiError } from '@/api/client';
 import { useToast } from '@/ui';
@@ -35,6 +36,30 @@ export function describeError(error: unknown): string {
 }
 
 const base = (id: number): string => `/api/pullrequests/${id}`;
+
+export function useUpdateDescription(id: number) {
+  const client = useQueryClient();
+  const toast = useToast();
+  const queryKey = prKeys.detail(id);
+  return useMutation({
+    // Fail offline rather than queuing a write that might resume under another project.
+    networkMode: 'always',
+    mutationFn: (input: UpdateDescriptionInput) =>
+      api.patch<{ description: string }>(`${base(id)}/description`, input),
+    onSuccess: ({ description }) => {
+      void client.cancelQueries({ queryKey });
+      client.setQueryData<PullRequestDetail>(queryKey, (pr) => pr && { ...pr, description });
+      void client.invalidateQueries({ queryKey: prKeys.lists });
+      void client.invalidateQueries({ queryKey: prKeys.threads(id) });
+      toast.success('Description saved.');
+    },
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 409) {
+        void client.invalidateQueries({ queryKey });
+      }
+    },
+  });
+}
 
 export function useVote(id: number) {
   const client = useQueryClient();
