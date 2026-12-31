@@ -8,7 +8,6 @@ import { MAX_COMMENT_LENGTH, MAX_PR_DESCRIPTION_LENGTH } from './ado';
 
 const csv = z
   .string()
-  .optional()
   .transform((v) =>
     v
       ? v
@@ -16,10 +15,11 @@ const csv = z
           .map((s) => s.trim())
           .filter(Boolean)
       : undefined,
-  );
+  )
+  .optional();
 
 const intParam = (def: number, min: number, max: number) =>
-  z.coerce.number().int().min(min).max(max).default(def);
+  z.coerce.number<number>().int().min(min).max(max).default(def);
 
 const bool = z
   .enum(['true', 'false', '1', '0'])
@@ -130,11 +130,11 @@ export const commitListQuerySchema = versionQuerySchema.extend({
 
 export const diffQuerySchema = z.object({
   path: z.string().trim().min(1).max(2000),
-  iteration: z.coerce.number().int().positive().optional(),
+  iteration: z.coerce.number<number>().int().positive().optional(),
 });
 
 export const iterationQuerySchema = z.object({
-  iteration: z.coerce.number().int().positive().optional(),
+  iteration: z.coerce.number<number>().int().positive().optional(),
 });
 
 export const refListQuerySchema = z.object({
@@ -236,7 +236,7 @@ export const RUN_RESULT_FILTERS = [
 ] as const;
 
 export const runListQuerySchema = z.object({
-  definitionId: z.coerce.number().int().positive().optional(),
+  definitionId: z.coerce.number<number>().int().positive().optional(),
   status: z.enum(RUN_STATUS_FILTERS).default('all'),
   result: z.enum(RUN_RESULT_FILTERS).optional(),
   branch: z.string().trim().max(500).optional(),
@@ -267,8 +267,8 @@ export const retryStageSchema = z
   .strict();
 
 export const logQuerySchema = z.object({
-  start: z.coerce.number().int().min(1).default(1),
-  end: z.coerce.number().int().min(1).optional(),
+  start: z.coerce.number<number>().int().min(1).default(1),
+  end: z.coerce.number<number>().int().min(1).optional(),
   limit: intParam(1000, 1, 5000),
 });
 
