@@ -1,11 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { DirectoryError } from '../errors';
 import type { AccessToken, TokenProvider } from '../token/token-provider';
 import { FetchGraphClient, GRAPH_API_BASE } from './graph-client';
 
 const SECRET = 'graph-token-value';
 
-function tokens(): TokenProvider & { invalidate: ReturnType<typeof vi.fn> } {
+function tokens(): TokenProvider & { invalidate: Mock<() => void> } {
   return {
     getToken: async (): Promise<AccessToken> => ({
       scheme: 'Bearer',

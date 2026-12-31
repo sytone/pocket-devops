@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { AdoApiError, AdoAuthError, type AppError } from '../errors';
 import type { TrafficObservation } from '../../traffic/traffic-recorder';
 import type { AccessToken, TokenProvider } from '../token/token-provider';
@@ -8,7 +8,7 @@ const token: AccessToken = { scheme: 'Bearer', value: 'tok', expiresOn: Date.now
 
 function setup(responses: Array<Response | Error>, options: { maxAttempts?: number } = {}) {
   const observed: TrafficObservation[] = [];
-  const tokens: TokenProvider & { invalidate: ReturnType<typeof vi.fn> } = {
+  const tokens: TokenProvider & { invalidate: Mock<() => void> } = {
     getToken: vi.fn().mockResolvedValue(token),
     invalidate: vi.fn(),
   };
