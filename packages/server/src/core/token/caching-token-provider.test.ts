@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { CachingTokenProvider } from './caching-token-provider';
 import type { AccessToken, TokenProvider } from './token-provider';
 
@@ -10,8 +10,8 @@ const token = (expiresOn: number, value = 't'): AccessToken => ({
 
 function fakeProvider(
   ...tokens: AccessToken[]
-): TokenProvider & { getToken: ReturnType<typeof vi.fn>; invalidate: ReturnType<typeof vi.fn> } {
-  const getToken = vi.fn();
+): TokenProvider & { getToken: Mock<() => Promise<AccessToken>>; invalidate: Mock<() => void> } {
+  const getToken = vi.fn<() => Promise<AccessToken>>();
   tokens.forEach((t) => getToken.mockResolvedValueOnce(t));
   return { getToken, invalidate: vi.fn() };
 }
