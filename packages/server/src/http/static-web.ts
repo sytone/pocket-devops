@@ -18,9 +18,9 @@ export async function registerStaticWeb(app: FastifyInstance, webDir: string): P
       root: webDir,
       // Without this the plugin's own "public, max-age=0" replaces the policy set below.
       cacheControl: false,
-      setHeaders(res, filePath) {
+      setHeaders(reply, filePath) {
         const hashed = /[\\/]assets[\\/]/.test(filePath);
-        res.setHeader('Cache-Control', hashed ? 'public, max-age=31536000, immutable' : 'no-cache');
+        reply.header('Cache-Control', hashed ? 'public, max-age=31536000, immutable' : 'no-cache');
       },
     });
   } else {
