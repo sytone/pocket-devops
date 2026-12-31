@@ -29,7 +29,7 @@ const envSchema = z.object({
   /** The organization in https://dev.azure.com/{organization}. Required: there is deliberately no default. */
   ADO_ORG: blankAsUnset(
     z
-      .string({ required_error: 'is required' })
+      .string({ error: (issue) => (issue.input === undefined ? 'is required' : undefined) })
       .trim()
       .regex(
         ADO_ORGANIZATION_NAME,
@@ -39,7 +39,7 @@ const envSchema = z.object({
   /** The project the app opens on. Required; any other project can be picked in Settings. */
   ADO_PROJECT: blankAsUnset(
     z
-      .string({ required_error: 'is required' })
+      .string({ error: (issue) => (issue.input === undefined ? 'is required' : undefined) })
       .trim()
       .max(64)
       .refine((value) => !/[\\/:*?"<>|]/.test(value), 'must be a project name, not a URL or path'),
